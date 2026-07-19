@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- outer bezel -->
+    <path
+        android:fillColor="#263238"
+        android:pathData="M54,20 A34,34 0 1,1 53.9,20 Z" />
+    <!-- sky half -->
+    <path
+        android:fillColor="#3E7BFA"
+        android:pathData="M54,24 A30,30 0 0,1 84,54 L24,54 A30,30 0 0,1 54,24 Z" />
+    <!-- ground half -->
+    <path
+        android:fillColor="#8A5A32"
+        android:pathData="M24,54 L84,54 A30,30 0 0,1 54,84 A30,30 0 0,1 24,54 Z" />
+    <!-- horizon line -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,53 L84,53 L84,55 L24,55 Z" />
+    <!-- fixed aircraft wings -->
+    <path
+        android:fillColor="#FFC400"
+        android:pathData="M14,54 L40,54 L40,58 L14,58 Z" />
+    <path
+        android:fillColor="#FFC400"
+        android:pathData="M68,54 L94,54 L94,58 L68,58 Z" />
+    <!-- fixed center dot -->
+    <path
+        android:fillColor="#FFC400"
+        android:pathData="M54,50 L58,54 L54,58 L50,54 Z" />
+</vector>

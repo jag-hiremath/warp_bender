@@ -37,7 +37,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         setContent {
             AttitudeIndicatorTheme {
-                AttitudeScreen(attitude = attitudeState)
+                AttitudeScreen(
+                    attitude = attitudeState,
+                    onResetHorizon = {
+                        fusion.resetDatum()
+                        attitudeState = fusion.currentAttitude()
+                    }
+                )
             }
         }
     }

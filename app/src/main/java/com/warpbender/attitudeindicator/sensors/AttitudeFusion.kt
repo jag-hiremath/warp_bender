@@ -30,6 +30,12 @@ class AttitudeFusion(private val driftCorrection: Float = 0.02f) {
     private var initialized = false
     private var lastGyroTimestampNs: Long = 0L
 
+    // Rotates the fused orientation into whatever frame was current the last
+    // time resetDatum() was called, so the displayed attitude reads level
+    // (roll = pitch = heading = 0) right after a reset even if the phone is
+    // mounted at an angle.
+    private var referenceInverse: Quaternion = Quaternion.IDENTITY
+
     private val rotationMatrix = FloatArray(9)
 
     fun onAccelerometer(values: FloatArray) {
@@ -76,10 +82,21 @@ class AttitudeFusion(private val driftCorrection: Float = 0.02f) {
         }
     }
 
+    /**
+     * Re-zeros the datum to the phone's current orientation, so the gauge reads
+     * level from this point on regardless of how the phone is actually mounted.
+     */
+    fun resetDatum() {
+        if (initialized) {
+            referenceInverse = fused.conjugate()
+        }
+    }
+
     /** Current fused attitude, or null until enough sensor data has arrived to produce a first fix. */
     fun currentAttitude(): Attitude? {
         if (!initialized) return null
-        val r = fused.toRotationMatrix()
+        val display = (referenceInverse * fused).normalized()
+        val r = display.toRotationMatrix()
         // Same extraction Android's SensorManager.getOrientation uses, kept consistent
         // with the matrix layout produced by Quaternion.toRotationMatrix().
         val heading = Math.toDegrees(atan2(r[1], r[4]).toDouble()).toFloat()

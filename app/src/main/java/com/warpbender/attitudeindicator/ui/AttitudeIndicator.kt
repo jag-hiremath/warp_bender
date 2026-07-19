@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -53,7 +55,7 @@ private const val ROLL_SIGN = -1f
 private const val PITCH_SIGN = 1f
 
 @Composable
-fun AttitudeScreen(attitude: Attitude?, modifier: Modifier = Modifier) {
+fun AttitudeScreen(attitude: Attitude?, onResetHorizon: () -> Unit = {}, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -104,6 +106,15 @@ fun AttitudeScreen(attitude: Attitude?, modifier: Modifier = Modifier) {
                 color = InstrumentMarking,
                 fontSize = 14.sp
             )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+        Button(
+            onClick = onResetHorizon,
+            enabled = attitude != null,
+            colors = ButtonDefaults.buttonColors(containerColor = InstrumentBezel, contentColor = InstrumentMarking)
+        ) {
+            Text("RESET HORIZON")
         }
     }
 }
